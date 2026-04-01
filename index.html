@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Web avec BEKOIN PATERNE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #dfe7f3, #f5f7fb);
+      color: #1f1f1f;
+      padding: 24px;
+      animation: fadeBody 1s ease;
+    }
+
+
+     .btn-download {
+      position: absolute;
+      left: 75px;
+      top: 6px;
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.9rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .btn-download:hover {
+      background: linear-gradient(135deg, #d35400, #e67e22);
+      transform: scale(1.05);
+    }
+
+
+    @keyframes fadeBody {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .cv-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      animation: slideUp 1s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .left-column {
+      background: linear-gradient(180deg, #2f3b52, #243146);
+      color: white;
+      padding: 32px 24px;
+    }
+
+    .photo-box {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .photo-box img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      background: #cfd6e2;
+    }
+
+    .photo-box img:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding: 10px 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      animation: fadeInSection 1s ease;
+    }
+
+    .section:hover {
+      transform: translateX(6px);
+    }
+
+    @keyframes fadeInSection {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section p,
+    .section li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #eef2f7;
+    }
+
+    .section ul {
+      padding-left: 20px;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .contact-list li {
+      margin-bottom: 10px;
+    }
+
+    .right-column {
+      padding: 40px 36px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .right-column::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: rgba(47, 59, 82, 0.06);
+      border-radius: 0 0 0 100%;
+    }
+
+    .header {
+      margin-bottom: 30px;
+      animation: fadeInSection 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      line-height: 0.95;
+      font-weight: 800;
+      color: #24314a;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      transition: letter-spacing 0.3s ease;
+    }
+
+    .header h1:hover {
+      letter-spacing: 1px;
+    }
+
+    .header .subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .header .description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #333;
+      max-width: 650px;
+    }
+
+    .right-section {
+      margin-bottom: 30px;
+      animation: fadeInSection 1.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .right-section h2 {
+      font-size: 1.7rem;
+      color: #24314a;
+      border-bottom: 3px solid #24314a;
+      display: inline-block;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .right-section h2:hover {
+      color: #3d5378;
+      border-color: #3d5378;
+    }
+
+    .item {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+      background: #f7f9fc;
+    }
+
+    .item .date {
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .item .title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #111;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .item .subtitle {
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .item p,
+    .item li {
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .item ul,
+    .skills-list {
+      padding-left: 20px;
+    }
+
+    .skills-list li {
+      margin-bottom: 8px;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .skills-list li:hover {
+      transform: translateX(6px);
+      color: #24314a;
+      font-weight: bold;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .cv-container {
+        grid-template-columns: 1fr;
+        border-radius: 0;
+      }
+
+      .left-column,
+      .right-column {
+        padding: 24px 20px;
+      }
+
+      .header h1 {
+        font-size: 2.2rem;
+      }
+
+      .photo-box img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .cv-container {
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .item:hover,
+      .section:hover,
+      .header h1:hover,
+      .skills-list li:hover,
+      .right-section h2:hover,
+      .photo-box img:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+    <br>
+   <br>
+    <a href="CV PATERNE BEKOIN STAGE COMPTABILITÉ .pdf"><button class="btn-download" >Télécharger en PDF</button></a>
+    <br>
+    <br>
+  <div class="cv-container">
+    <aside class="left-column">
+      <div class="photo-box">
+        <img src="WhatsApp Image 2026-03-27 at 12.35.48.jpeg" alt="Photo de profil" />
+      </div>
+
+      <section class="section">
+        <h2>👤 Profil</h2>
+        <p>
+          Bonne capacité d’apprentissage et excellent esprit d’équipe.
+          Dynamique, engagé et motivé, je suis prêt à relever les défis du monde professionnel
+          et à contribuer activement à la performance de l’entreprise.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>📞 Contact</h2>
+        <ul class="contact-list">
+          <li>+225 07 99 24 44 44</li>
+          <li>paternebkeboin@gmail.com</li>
+          <li>Permis de conduire (Catégorie AB)</li>
+          <li>Abidjan, Côte d’Ivoire</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>🎯 Centre d’intérêt</h2>
+        <ul>
+          <li>Leadership associatif (Scout)</li>
+          <li>Travail en équipe</li>
+          <li>Esprit entrepreneurial</li>
+          <li>Sport</li>
+          <li>Divers</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>📝 Objectif</h2>
+        <p>
+          Apprendre et contribuer activement aux missions de votre entreprise
+          dans le suivi administratif et la production comptable avec rigueur
+          et un bon sens du contact client.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>🌍 Langues</h2>
+        <ul>
+          <li>Anglais (moyen)</li>
+          <li>Français</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="right-column">
+      <header class="header">
+        <h1>BEKOIN<br />PATERNE</h1>
+        <div class="subtitle">Étudiant en Comptabilité - CPDEC/INPHB</div>
+        <p class="description">
+          À la recherche d’un stage école en comptabilité, audit ou finance.
+        </p>
+      </header>
+
+      <section class="right-section">
+        <h2>Expérience professionnelle</h2>
+        <div class="item">
+          <div class="date">(2024)</div>
+          <div class="title">Stage en cabinet comptable</div>
+          <div class="subtitle">HEC - HALLAGE EDMOND CONSULTING</div>
+          <ul>
+            <li>Création d’entreprises : constitution des dossiers administratifs et dépôt des documents requis auprès de la CEPICI.</li>
+            <li>Saisie comptable sur logiciel SAGE : enregistrement des opérations courantes et génération de la balance comptable.</li>
+            <li>Élaboration des états financiers à l’aide de modèles Excel normalisés.</li>
+            <li>Dépôt des états financiers à la DGI et préparation finale des transmissions administratives.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="right-section">
+        <h2>Cursus scolaire</h2>
+
+        <div class="item">
+          <div class="date">(2023 - en cours)</div>
+          <div class="title">Centre préparatoire au diplôme de l’expertise comptable</div>
+          <div class="subtitle">CPDEC - INPHB</div>
+          <p>Préparation au DCG (Diplôme de Comptabilité et de Gestion)</p>
+        </div>
+
+        <div class="item">
+          <div class="date">(2022)</div>
+          <div class="title">Baccalauréat Série D</div>
+          <div class="subtitle">Collège Rodin</div>
+        </div>
+
+        <div class="item">
+          <div class="date">(2019)</div>
+          <div class="title">Brevet d’Études du Premier Cycle</div>
+          <div class="subtitle">Collège Rodin</div>
+        </div>
+      </section>
+
+      <section class="right-section">
+        <h2>Compétences</h2>
+        <ul class="skills-list">
+          <li>SAGE (niveau intermédiaire)</li>
+          <li>Excel</li>
+          <li>Word</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
